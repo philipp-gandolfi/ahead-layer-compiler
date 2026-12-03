@@ -1,0 +1,90 @@
+# Harbor City Gulls, week 6, offense. A fictional team and fictional calls.
+# The staff writes the calls, the pages and the rules. Labels are for people; the compiler reads
+# only the identifiers.
+
+schema = "ahead-layer/0.1"
+artifact = "Harbor City Gulls (fictional), week 6, offense"
+source_version = "1"
+source_frozen_utc = "2026-10-08T18:00:00Z"
+mapped_version = "1"
+mapped_frozen_utc = "2026-10-09T09:00:00Z"
+
+items = [
+  { id = "F-02", label = "Quill Left" },
+  { id = "F-07", label = "Lantern 24" },
+  { id = "F-17", label = "Lantern 24 Swap" },
+  { id = "K-03", label = "Ferry Right" },
+  { id = "K-08", label = "Ferry Stack" },
+  { id = "K-11", label = "Copper Out" },
+  { id = "D-02", label = "Kite Post" },
+  { id = "D-05", label = "Kite Double" },
+  { id = "R-04", label = "Anvil Wedge" },
+  { id = "R-09", label = "Anvil Sneak" },
+  { id = "T-01", label = "Tin Roof" },
+  { id = "T-06", label = "Tin Clock" },
+]
+
+pages = [
+  { id = "P1", label = "OPENING SCRIPT", items = ["D-02", "F-02", "K-03", "F-07", "K-11"] },
+  { id = "P2", label = "3RD & MEDIUM", items = ["F-07", "F-17", "K-03", "K-08", "K-11"] },
+  { id = "P3", label = "RED ZONE", items = ["F-07", "R-04", "K-08", "F-02"] },
+  { id = "P4", label = "SHORT YARDAGE", items = ["R-04", "R-09", "F-17"] },
+  { id = "P5", label = "TWO-MINUTE", items = ["T-01", "T-06", "D-05", "D-02", "K-03"] },
+]
+
+[[inputs]]
+id = "X-TE2"
+description = "second tight end active"
+timing = "pregame"
+values = ["active", "out"]
+source = "final inactive list"
+role = "offensive coordinator"
+
+[[inputs]]
+id = "X-SLOT"
+description = "slot receiver cleared for full snaps"
+timing = "between-series"
+values = ["cleared", "limited"]
+source = "athletic trainer at the bench"
+role = "offensive assistant"
+
+[[inputs]]
+id = "X-FIELD"
+description = "field condition"
+timing = "pregame"
+values = ["dry", "wet"]
+source = "equipment manager's field check"
+role = "offensive coordinator"
+
+[[rules]]
+id = "R1"
+text = "Lantern 24 needs the second tight end. If he is out, take it off every page."
+input = "X-TE2"
+when = "out"
+consequence = "remove"
+items = ["F-07"]
+unknown = "unknown"
+
+[[rules]]
+id = "R2"
+text = "Ferry calls need the slot receiver at full speed. If he is limited, take them off."
+input = "X-SLOT"
+when = "limited"
+consequence = "remove"
+items = ["K-03", "K-08"]
+unknown = "unknown"
+
+[[rules]]
+id = "R5"
+text = "On a wet field, no deep shots: take Kite Post and Kite Double off."
+input = "X-FIELD"
+when = "wet"
+consequence = "remove"
+items = ["D-02", "D-05"]
+unknown = "unknown"
+
+[[alternatives]]
+id = "A1"
+trigger = "If Lantern 24 is off the board on 3rd and medium, go to the short-yardage page."
+backs_up = "P2"
+page = "P4"

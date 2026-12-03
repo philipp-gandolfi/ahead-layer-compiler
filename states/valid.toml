@@ -1,0 +1,14 @@
+# Game day, 90 minutes before kickoff. The second tight end is on the inactive list.
+as_of_utc = "2026-10-11T15:30:00Z"
+
+[inputs]
+X-TE2 = "out"
+X-SLOT = "cleared"
+X-FIELD = "dry"
+
+[identity]
+P1 = "established"
+P2 = "established"
+P3 = "established"
+P4 = "established"
+P5 = "established"

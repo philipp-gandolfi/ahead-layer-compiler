@@ -1,0 +1,39 @@
+# Version 2: two rules added in mapping, both unclear in a different way.
+extends = "week6.toml"
+mapped_version = "2"
+mapped_frozen_utc = "2026-10-09T15:00:00Z"
+
+[[inputs]]
+id = "X-QB2"
+description = "backup quarterback dressed"
+timing = "pregame"
+values = ["yes", "no"]
+source = "final inactive list"
+role = "offensive coordinator"
+
+[[inputs]]
+id = "X-LOOK"
+description = "defense shows a late safety rotation"
+timing = "not-in-time"
+values = ["yes", "no"]
+source = "coaches' read during the play"
+role = "none: an interpretation, not an input"
+
+[[rules]]
+id = "R3"
+text = "If the defense rotates late, drop Kite Double."
+input = "X-LOOK"
+when = "yes"
+consequence = "remove"
+items = ["D-05"]
+unknown = "unknown"
+new_in_mapping = true
+
+[[rules]]
+id = "R4"
+text = "Anvil Sneak only with the backup quarterback dressed."
+input = "X-QB2"
+when = "no"
+consequence = "remove"
+items = ["R-09"]
+new_in_mapping = true

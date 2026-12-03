@@ -1,0 +1,44 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install
+        run: python -m pip install -e . ruff
+      - name: Ruff
+        run: |
+          ruff check src tests
+          ruff format --check src tests
+      - name: Tests
+        run: python -m unittest -v
+      - name: Valid case
+        run: ahead compile plans/week6.toml states/valid.toml --out out/valid
+      - name: Unclear rules
+        run: ahead compile plans/week6-v2.toml states/unclear.toml --out out/unclear
+      - name: Contradiction must be withheld
+        run: |
+          if ahead compile plans/week6-v3.toml states/contradiction.toml --out out/contradiction; then
+            echo "::error::the contradiction was published"
+            exit 1
+          fi
+          echo "The conflict was withheld with exit status 1."

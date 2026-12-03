@@ -1,0 +1,14 @@
+# Game day, rain. Both tight ends are active, the slot receiver is cleared, the field is wet.
+as_of_utc = "2026-10-11T15:30:00Z"
+
+[inputs]
+X-TE2 = "active"
+X-SLOT = "cleared"
+X-FIELD = "wet"
+
+[identity]
+P1 = "established"
+P2 = "established"
+P3 = "established"
+P4 = "established"
+P5 = "established"

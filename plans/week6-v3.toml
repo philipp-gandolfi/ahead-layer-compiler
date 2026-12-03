@@ -1,0 +1,13 @@
+# Version 3: a rule added in mapping that contradicts R5 on a wet field.
+extends = "week6.toml"
+mapped_version = "3"
+mapped_frozen_utc = "2026-10-10T09:00:00Z"
+
+[[rules]]
+id = "R6"
+text = "On a wet field, open with Kite Post to test the corners."
+input = "X-FIELD"
+when = "wet"
+consequence = "require"
+items = ["D-02"]
+new_in_mapping = true

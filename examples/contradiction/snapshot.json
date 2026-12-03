@@ -1,0 +1,225 @@
+{
+  "alternatives": [
+    {
+      "backs_up": "P2",
+      "id": "A1",
+      "page": "P4",
+      "state": "PREPARED"
+    }
+  ],
+  "artifact": "Harbor City Gulls (fictional), week 6, offense",
+  "compiler": "ahead-layer-compiler 0.1.0",
+  "excluded_rules": [],
+  "findings": [
+    {
+      "code": "RULE_CONFLICT",
+      "message": "R5 removes and R6 requires D-02 when X-FIELD = wet",
+      "subject": "R5 x R6"
+    }
+  ],
+  "mapped_frozen_utc": "2026-10-10T09:00:00Z",
+  "mapped_version": "3",
+  "pages": [
+    {
+      "items": [
+        {
+          "item": "D-02",
+          "reason": "RULE_CONFLICT",
+          "rules": [
+            "R5",
+            "R6"
+          ],
+          "state": "CONFLICT"
+        },
+        {
+          "item": "F-02",
+          "reason": "NO_APPLICABLE_RULE",
+          "rules": [],
+          "state": "NOT_BLOCKED"
+        },
+        {
+          "item": "K-03",
+          "reason": "NO_APPLICABLE_RULE",
+          "rules": [],
+          "state": "NOT_BLOCKED"
+        },
+        {
+          "item": "F-07",
+          "reason": "NO_APPLICABLE_RULE",
+          "rules": [],
+          "state": "NOT_BLOCKED"
+        },
+        {
+          "item": "K-11",
+          "reason": "NO_APPLICABLE_RULE",
+          "rules": [],
+          "state": "NOT_BLOCKED"
+        }
+      ],
+      "label": "OPENING SCRIPT",
+      "page": "P1",
+      "reason": "",
+      "suppressed": false
+    },
+    {
+      "items": [
+        {
+          "item": "F-07",
+          "reason": "NO_APPLICABLE_RULE",
+          "rules": [],
+          "state": "NOT_BLOCKED"
+        },
+        {
+          "item": "F-17",
+          "reason": "NO_APPLICABLE_RULE",
+          "rules": [],
+          "state": "NOT_BLOCKED"
+        },
+        {
+          "item": "K-03",
+          "reason": "NO_APPLICABLE_RULE",
+          "rules": [],
+          "state": "NOT_BLOCKED"
+        },
+        {
+          "item": "K-08",
+          "reason": "NO_APPLICABLE_RULE",
+          "rules": [],
+          "state": "NOT_BLOCKED"
+        },
+        {
+          "item": "K-11",
+          "reason": "NO_APPLICABLE_RULE",
+          "rules": [],
+          "state": "NOT_BLOCKED"
+        }
+      ],
+      "label": "3RD & MEDIUM",
+      "page": "P2",
+      "reason": "",
+      "suppressed": false
+    },
+    {
+      "items": [
+        {
+          "item": "F-07",
+          "reason": "NO_APPLICABLE_RULE",
+          "rules": [],
+          "state": "NOT_BLOCKED"
+        },
+        {
+          "item": "R-04",
+          "reason": "NO_APPLICABLE_RULE",
+          "rules": [],
+          "state": "NOT_BLOCKED"
+        },
+        {
+          "item": "K-08",
+          "reason": "NO_APPLICABLE_RULE",
+          "rules": [],
+          "state": "NOT_BLOCKED"
+        },
+        {
+          "item": "F-02",
+          "reason": "NO_APPLICABLE_RULE",
+          "rules": [],
+          "state": "NOT_BLOCKED"
+        }
+      ],
+      "label": "RED ZONE",
+      "page": "P3",
+      "reason": "",
+      "suppressed": false
+    },
+    {
+      "items": [
+        {
+          "item": "R-04",
+          "reason": "NO_APPLICABLE_RULE",
+          "rules": [],
+          "state": "NOT_BLOCKED"
+        },
+        {
+          "item": "R-09",
+          "reason": "NO_APPLICABLE_RULE",
+          "rules": [],
+          "state": "NOT_BLOCKED"
+        },
+        {
+          "item": "F-17",
+          "reason": "NO_APPLICABLE_RULE",
+          "rules": [],
+          "state": "NOT_BLOCKED"
+        }
+      ],
+      "label": "SHORT YARDAGE",
+      "page": "P4",
+      "reason": "",
+      "suppressed": false
+    },
+    {
+      "items": [
+        {
+          "item": "T-01",
+          "reason": "NO_APPLICABLE_RULE",
+          "rules": [],
+          "state": "NOT_BLOCKED"
+        },
+        {
+          "item": "T-06",
+          "reason": "NO_APPLICABLE_RULE",
+          "rules": [],
+          "state": "NOT_BLOCKED"
+        },
+        {
+          "item": "D-05",
+          "reason": "RULE_CONFIRMED",
+          "rules": [
+            "R5"
+          ],
+          "state": "UNAVAILABLE"
+        },
+        {
+          "item": "D-02",
+          "reason": "RULE_CONFLICT",
+          "rules": [
+            "R5",
+            "R6"
+          ],
+          "state": "CONFLICT"
+        },
+        {
+          "item": "K-03",
+          "reason": "NO_APPLICABLE_RULE",
+          "rules": [],
+          "state": "NOT_BLOCKED"
+        }
+      ],
+      "label": "TWO-MINUTE",
+      "page": "P5",
+      "reason": "",
+      "suppressed": false
+    }
+  ],
+  "plan_sha256": "46aa60bbe42b62c4ec7f02313592c2c498b3aad87524109cc227096605f9d0ff",
+  "publication": "WITHHELD_FOR_CONFLICTS",
+  "schema": "ahead-layer/0.1",
+  "snapshot_sha256": "d6cee07c905d23e84db4fc29a286fd96bba6d1614ea9a24110f505c2867f8603",
+  "source_frozen_utc": "2026-10-08T18:00:00Z",
+  "source_version": "1",
+  "state": {
+    "as_of_utc": "2026-10-11T15:30:00Z",
+    "identity": {
+      "P1": "established",
+      "P2": "established",
+      "P3": "established",
+      "P4": "established",
+      "P5": "established"
+    },
+    "inputs": {
+      "X-FIELD": "wet",
+      "X-SLOT": "cleared",
+      "X-TE2": "active"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+# Between series. Nobody has confirmed the slot receiver's status or the backup quarterback, and
+# the clock situation for the two-minute page is not established yet.
+as_of_utc = "2026-10-11T17:42:00Z"
+
+[inputs]
+X-TE2 = "out"
+X-SLOT = "unknown"
+X-FIELD = "dry"
+X-QB2 = "unknown"
+
+[identity]
+P1 = "established"
+P2 = "established"
+P3 = "established"
+P4 = "established"
+P5 = "unknown"
