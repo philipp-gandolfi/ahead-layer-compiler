@@ -8,6 +8,10 @@ Status: `prototype` · Python 3.11 to 3.13 · Standard library only · Fictional
 
 ## Try it in two minutes
 
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/philipp-gandolfi/ahead-layer-compiler?quickstart=1)
+
+**No install:** open a codespace, wait until the terminal is ready (about two minutes), then run `ahead compile plans/week6.toml states/valid.toml`. A codespace runs on the free monthly hours of your own GitHub account.
+
 With [uv](https://docs.astral.sh/uv/):
 
 ```sh
